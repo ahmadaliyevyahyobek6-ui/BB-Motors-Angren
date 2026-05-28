@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB Motors — Premium Avtosalon</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <div class="loader-logo">
+      <span class="loader-bb">BB</span>
+      <span class="loader-motors">MOTORS</span>
+    </div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- ===== NOTIFICATION ===== -->
+  <div id="notification" class="notification hidden"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-logo" onclick="scrollToSection('home')">
+      <span class="logo-bb">BB</span><span class="logo-motors">MOTORS</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">Bosh sahifa</a></li>
+      <li><a href="#catalog" onclick="closeMenu()">Katalog</a></li>
+      <li><a href="#calculator" onclick="closeMenu()">Kredit</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Aloqa</a></li>
+      <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle" title="Mavzu o'zgartirish" onclick="toggleTheme()">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="btn-icon" id="adminBtn" title="Admin panel" onclick="openAdmin()">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </button>
+      <button class="btn-profile" id="profileBtn" onclick="openAuth()">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="profileBtnText">Kirish</span>
+      </button>
+      <button class="burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">Premium Avtosalon • Toshkent</div>
+      <h1 class="hero-title reveal">
+        <span class="title-line">Orzu qilgan</span>
+        <span class="title-line gold">mashinangiz</span>
+        <span class="title-line">shu yerda</span>
+      </h1>
+      <p class="hero-subtitle reveal">O'zbekistondagi eng yaxshi avtomobillar kolleksiyasi. Premium sifat, qulay narx, ishonchli xizmat.</p>
+      <div class="hero-btns reveal">
+        <button class="btn-primary" onclick="scrollToSection('catalog')">
+          <span>Mashinalarni ko'rish</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="openBooking()">
+          <span>Test Drive</span>
+        </button>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num" data-target="150">0</span><span class="stat-label">Avtomobil</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="5000">0</span><span class="stat-label">Mijoz</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="8">0</span><span class="stat-label">Yil tajriba</span></div>
+      </div>
+    </div>
+    <div class="hero-car-showcase">
+      <div class="showcase-ring ring-1"></div>
+      <div class="showcase-ring ring-2"></div>
+      <div class="showcase-ring ring-3"></div>
+      <div class="car-model-display">
+        <div class="car-silhouette">🚗</div>
+      </div>
+    </div>
+    <div class="scroll-indicator" onclick="scrollToSection('catalog')">
+      <div class="scroll-line"></div>
+      <span>Pastga suring</span>
+    </div>
+  </section>
+
+  <!-- ===== BRANDS STRIP ===== -->
+  <div class="brands-strip reveal">
+    <div class="brands-track">
+      <span>CHEVROLET</span><span>KIA</span><span>BYD</span><span>CHERY</span>
+      <span>CHEVROLET</span><span>KIA</span><span>BYD</span><span>CHERY</span>
+      <span>CHEVROLET</span><span>KIA</span><span>BYD</span><span>CHERY</span>
+    </div>
+  </div>
+
+  <!-- ===== CATALOG SECTION ===== -->
+  <section id="catalog" class="catalog-section">
+    <div class="section-header reveal">
+      <div class="section-label">Bizning kolleksiya</div>
+      <h2 class="section-title">Premium Avtomobillar</h2>
+      <p class="section-sub">O'zbekistondagi eng mashhur va sifatli avtomobillar</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters-panel reveal">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Avtomobil izlash..." oninput="filterCars()" />
+      </div>
+      <div class="filter-row">
+        <select id="brandFilter" onchange="filterCars()">
+          <option value="">Barcha markalar</option>
+          <option value="Chevrolet">Chevrolet</option>
+          <option value="Kia">Kia</option>
+          <option value="BYD">BYD</option>
+          <option value="Chery">Chery</option>
+        </select>
+        <select id="typeFilter" onchange="filterCars()">
+          <option value="">Barcha turlar</option>
+          <option value="Sedan">Sedan</option>
+          <option value="SUV">SUV</option>
+          <option value="Hatchback">Hatchback</option>
+          <option value="Van">Van</option>
+        </select>
+        <select id="fuelFilter" onchange="filterCars()">
+          <option value="">Yoqilg'i turi</option>
+          <option value="Benzin">Benzin</option>
+          <option value="Gaz">Gaz</option>
+          <option value="Elektr">Elektr</option>
+          <option value="Gibrid">Gibrid</option>
+        </select>
+        <select id="colorFilter" onchange="filterCars()">
+          <option value="">Barcha ranglar</option>
+          <option value="Oq">Oq</option>
+          <option value="Qora">Qora</option>
+          <option value="Kulrang">Kulrang</option>
+          <option value="Ko'k">Ko'k</option>
+          <option value="Qizil">Qizil</option>
+        </select>
+        <select id="sortFilter" onchange="filterCars()">
+          <option value="">Saralash</option>
+          <option value="price-asc">Narx: past → yuqori</option>
+          <option value="price-desc">Narx: yuqori → past</option>
+          <option value="year-desc">Yangi birinchi</option>
+        </select>
+        <div class="price-range">
+          <label>Narx: <span id="priceVal">350 mln gacha</span></label>
+          <input type="range" id="priceFilter" min="50" max="350" value="350" step="10" oninput="updatePrice(this)" />
+        </div>
+      </div>
+      <div class="compare-bar" id="compareBar" style="display:none">
+        <span>Taqqoslash: <strong id="compareCount">0</strong>/3 avtomobil</span>
+        <button class="btn-compare-action" onclick="openCompare()">Taqqosla</button>
+        <button class="btn-clear" onclick="clearCompare()">Tozalash</button>
+      </div>
+    </div>
+
+    <!-- CARS GRID -->
+    <div class="cars-grid" id="carsGrid"></div>
+    <div class="no-results hidden" id="noResults">
+      <div class="no-results-icon">🔍</div>
+      <p>Hech qanday avtomobil topilmadi</p>
+    </div>
+  </section>
+
+  <!-- ===== CREDIT CALCULATOR ===== -->
+  <section id="calculator" class="calc-section">
+    <div class="section-header reveal">
+      <div class="section-label">Moliyalashtirish</div>
+      <h2 class="section-title">Kredit Kalkulyator</h2>
+    </div>
+    <div class="calc-container reveal">
+      <div class="calc-card glass">
+        <div class="calc-field">
+          <label>Avtomobil narxi (so'm)</label>
+          <input type="number" id="calcPrice" value="150000000" min="10000000" step="5000000" oninput="calcCredit()" />
+        </div>
+        <div class="calc-field">
+          <label>Boshlang'ich to'lov: <strong id="downLabel">20%</strong></label>
+          <input type="range" id="calcDown" min="10" max="60" value="20" oninput="calcCredit()" />
+        </div>
+        <div class="calc-field">
+          <label>Muddat: <strong id="termLabel">36 oy</strong></label>
+          <input type="range" id="calcTerm" min="12" max="84" value="36" step="6" oninput="calcCredit()" />
+        </div>
+        <div class="calc-field">
+          <label>Foiz stavkasi: <strong id="rateLabel">18%</strong></label>
+          <input type="range" id="calcRate" min="14" max="30" value="18" oninput="calcCredit()" />
+        </div>
+      </div>
+      <div class="calc-result glass">
+        <div class="result-item">
+          <span>Boshlang'ich to'lov</span>
+          <strong id="resDown">30,000,000</strong>
+        </div>
+        <div class="result-item">
+          <span>Kredit summasi</span>
+          <strong id="resLoan">120,000,000</strong>
+        </div>
+        <div class="result-item highlight">
+          <span>Oylik to'lov</span>
+          <strong id="resMonthly">4,338,000</strong>
+        </div>
+        <div class="result-item">
+          <span>Jami to'lov</span>
+          <strong id="resTotal">186,168,000</strong>
+        </div>
+        <div class="result-item">
+          <span>Ortiqcha to'lov</span>
+          <strong id="resOver">66,168,000</strong>
+        </div>
+        <button class="btn-primary full" onclick="openBooking()">Kredit uchun murojaat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAP + CONTACT ===== -->
+  <section id="contact" class="contact-section">
+    <div class="section-header reveal">
+      <div class="section-label">Biz bilan bog'laning</div>
+      <h2 class="section-title">Aloqa</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info glass">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Manzil</strong>
+            <p>Toshkent, Yunusobod tumani, Amir Temur ko'chasi 15</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Telefon</strong>
+            <p>+998 71 123 45 67</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Ish vaqti</strong>
+            <p>Dush–Shan: 09:00 – 20:00</p>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="sendContact(event)">
+          <input type="text" placeholder="Ismingiz" required />
+          <input type="tel" placeholder="Telefon raqamingiz" required />
+          <textarea placeholder="Xabaringiz..." rows="3"></textarea>
+          <button type="submit" class="btn-primary full">Yuborish</button>
+        </form>
+        <div class="social-links">
+          <a href="#" class="social-btn telegram">✈ Telegram</a>
+          <a href="#" class="social-btn instagram">📸 Instagram</a>
+          <a href="#" class="social-btn youtube">▶ YouTube</a>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.7!2d69.2797!3d41.3111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE4JzQwLjAiTiA2OcKwMTYnNDYuOSJF!5e0!3m2!1suz!2suz!4v1234567890"
+          allowfullscreen="" loading="lazy" title="BB Motors joylashuvi"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="faq-section">
+    <div class="section-header reveal">
+      <div class="section-label">Savol va javoblar</div>
+      <h2 class="section-title">Ko'p so'raladigan savollar</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-bb">BB</span><span class="logo-motors">MOTORS</span></div>
+        <p>O'zbekistondagi eng ishonchli premium avtosalon. Sifat va xizmat — bizning qadriyatimiz.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Bo'limlar</h4>
+        <a href="#catalog">Katalog</a>
+        <a href="#calculator">Kredit</a>
+        <a href="#contact">Aloqa</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-links">
+        <h4>Xizmatlar</h4>
+        <a href="#" onclick="openBooking()">Test Drive</a>
+        <a href="#">Savdo-in</a>
+        <a href="#">Kafolat</a>
+        <a href="#">Servis</a>
+      </div>
+      <div class="footer-links">
+        <h4>Ijtimoiy tarmoqlar</h4>
+        <a href="#">Telegram</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 BB Motors. Barcha huquqlar himoyalangan.</span>
+      <span>Toshkent, O'zbekiston 🇺🇿</span>
+    </div>
+  </footer>
+
+  <!-- ===== TELEGRAM FLOAT ===== -->
+  <a href="https://t.me/bbmotors" class="telegram-float" target="_blank">✈</a>
+
+  <!-- ===== CHATBOT ===== -->
+  <div class="chatbot-btn" id="chatbotBtn" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+  <div class="chatbot-window glass" id="chatbotWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div><strong>BB Assistant</strong><small>Onlayn</small></div>
+      <button onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Salom! BB Motors'ga xush kelibsiz. Qanday yordam bera olaman?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Xabar yozing..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button onclick="sendChat()">➤</button>
+    </div>
+  </div>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal glass">
+      <button class="modal-close" onclick="closeAuth()">✕</button>
+      <div class="modal-tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Kirish</button>
+        <button class="tab-btn" onclick="switchTab('register')">Ro'yxatdan o'tish</button>
+      </div>
+      <!-- LOGIN -->
+      <div id="loginTab">
+        <h3>Tizimga kirish</h3>
+        <div class="form-group">
+          <label>Telefon raqam</label>
+          <input type="tel" id="loginPhone" placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="loginPass" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary full" onclick="login()">Kirish</button>
+      </div>
+      <!-- REGISTER -->
+      <div id="registerTab" class="hidden">
+        <h3>Ro'yxatdan o'tish</h3>
+        <div class="avatar-upload">
+          <div class="avatar-preview" id="avatarPreview">👤</div>
+          <input type="file" id="avatarInput" accept="image/*" onchange="previewAvatar(this)" />
+          <button class="btn-ghost small" onclick="document.getElementById('avatarInput').click()">Rasm yuklash</button>
+        </div>
+        <div class="form-group">
+          <label>Ism</label>
+          <input type="text" id="regName" placeholder="Ismingiz" />
+        </div>
+        <div class="form-group">
+          <label>Familya</label>
+          <input type="text" id="regSurname" placeholder="Familyangiz" />
+        </div>
+        <div class="form-group">
+          <label>Telefon raqam</label>
+          <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="regPass" placeholder="Kamida 6 ta belgi" />
+        </div>
+        <button class="btn-primary full" onclick="register()">Ro'yxatdan o'tish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROFILE MODAL ===== -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal glass profile-modal">
+      <button class="modal-close" onclick="closeProfile()">✕</button>
+      <div class="profile-header">
+        <div class="profile-avatar-big" id="profileAvatarBig">👤</div>
+        <div>
+          <h3 id="profileName">Foydalanuvchi</h3>
+          <p id="profilePhone">+998 00 000 00 00</p>
+        </div>
+        <button class="btn-ghost small" onclick="logout()">Chiqish</button>
+      </div>
+      <div class="profile-tabs">
+        <button class="p-tab active" onclick="switchProfileTab('favorites')">❤ Sevimlilar</button>
+        <button class="p-tab" onclick="switchProfileTab('orders')">📋 Buyurtmalar</button>
+        <button class="p-tab" onclick="switchProfileTab('edit')">✏ Tahrirlash</button>
+      </div>
+      <div id="profileFavorites" class="profile-content"></div>
+      <div id="profileOrders" class="profile-content hidden"></div>
+      <div id="profileEdit" class="profile-content hidden">
+        <div class="form-group">
+          <label>Ism</label>
+          <input type="text" id="editName" />
+        </div>
+        <div class="form-group">
+          <label>Familya</label>
+          <input type="text" id="editSurname" />
+        </div>
+        <button class="btn-primary" onclick="saveProfile()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOOKING MODAL ===== -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal glass">
+      <button class="modal-close" onclick="closeBooking()">✕</button>
+      <h3>Test Drive Bron Qilish</h3>
+      <p id="bookingCarName" class="booking-car-name"></p>
+      <div class="form-group">
+        <label>Ismingiz</label>
+        <input type="text" id="bookName" placeholder="To'liq ismingiz" />
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" id="bookPhone" placeholder="+998 90 123 45 67" />
+      </div>
+      <div class="form-group">
+        <label>Sana</label>
+        <input type="date" id="bookDate" />
+      </div>
+      <div class="form-group">
+        <label>Vaqt</label>
+        <select id="bookTime">
+          <option>09:00</option><option>10:00</option><option>11:00</option>
+          <option>12:00</option><option>13:00</option><option>14:00</option>
+          <option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
+        </select>
+      </div>
+      <button class="btn-primary full" onclick="submitBooking()">Bronlash</button>
+    </div>
+  </div>
+
+  <!-- ===== CAR DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="carDetailModal">
+    <div class="modal glass car-detail-modal">
+      <button class="modal-close" onclick="closeCarDetail()">✕</button>
+      <div id="carDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== COMPARE MODAL ===== -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal glass compare-modal">
+      <button class="modal-close" onclick="document.getElementById('compareModal').classList.remove('active')">✕</button>
+      <h3>Avtomobillarni Taqqoslash</h3>
+      <div id="compareContent" class="compare-table"></div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN MODAL ===== -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal glass admin-modal">
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+      <div id="adminLoginDiv">
+        <h3>Admin Kirish</h3>
+        <div class="form-group">
+          <label>Login</label>
+          <input type="text" id="adminLogin" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="adminPass" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary full" onclick="adminLogin()">Kirish</button>
+      </div>
+      <div id="adminPanelDiv" class="hidden">
+        <div class="admin-header">
+          <h3>Admin Panel</h3>
+          <button class="btn-ghost small" onclick="adminLogout()">Chiqish</button>
+        </div>
+        <div class="admin-tabs">
+          <button class="a-tab active" onclick="switchAdminTab('dashboard')">Dashboard</button>
+          <button class="a-tab" onclick="switchAdminTab('cars')">Mashinalar</button>
+          <button class="a-tab" onclick="switchAdminTab('orders')">Buyurtmalar</button>
+          <button class="a-tab" onclick="switchAdminTab('add')">Qo'shish</button>
+        </div>
+        <div id="adminDashboard" class="admin-content"></div>
+        <div id="adminCars" class="admin-content hidden"></div>
+        <div id="adminOrders" class="admin-content hidden"></div>
+        <div id="adminAdd" class="admin-content hidden">
+          <h4>Yangi mashina qo'shish</h4>
+          <div class="form-group"><label>Nomi</label><input type="text" id="addName" placeholder="Chevrolet Cobalt" /></div>
+          <div class="form-group"><label>Marka</label><input type="text" id="addBrand" placeholder="Chevrolet" /></div>
+          <div class="form-group"><label>Narxi (so'm)</label><input type="number" id="addPrice" placeholder="150000000" /></div>
+          <div class="form-group"><label>Yili</label><input type="number" id="addYear" placeholder="2024" /></div>
+          <div class="form-group"><label>Motor</label><input type="text" id="addEngine" placeholder="1.5L" /></div>
+          <div class="form-group"><label>Yoqilg'i</label>
+            <select id="addFuel"><option>Benzin</option><option>Gaz</option><option>Elektr</option><option>Gibrid</option></select>
+          </div>
+          <div class="form-group"><label>Turi</label>
+            <select id="addType"><option>Sedan</option><option>SUV</option><option>Hatchback</option><option>Van</option></select>
+          </div>
+          <div class="form-group"><label>Emoji (mashina belgisi)</label><input type="text" id="addEmoji" placeholder="🚗" /></div>
+          <button class="btn-primary full" onclick="addCar()">Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
